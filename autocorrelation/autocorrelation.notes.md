@@ -1,0 +1,1 @@
+The key NumPy pattern to remember is `x[:-k] * x[k:]` for lagged element-wise multiplication.
