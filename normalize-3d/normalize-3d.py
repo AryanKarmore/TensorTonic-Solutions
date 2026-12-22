@@ -6,4 +6,4 @@ def normalize_3d(v: list) -> np.ndarray:
     """
     # Write code here
     v=np.asarray(v)
-    return v/np.maximum(np.sqrt(np.sum(v**2,axis=-1,keepdims=True)), 1e-12)
+    return v/np.maximum(np.sqrt(np.sum(v**2,axis=-1,keepdims=True)),1e-12)
