@@ -5,17 +5,17 @@ def apply_homogeneous_transform(T: list, points: list) -> np.ndarray:
     Returns transformed points with shape (3,) or (N, 3).
     """
     # Write code here
-    T=np.array(T)
-    points=np.array(points)
+    T = np.asarray(T, dtype=float)
+    points = np.asarray(points, dtype=float)
 
-    single=points.ndim==1
-    points=np.atleast_2d(points)
-
-    ones=np.ones((len(points), 1))
-    points=np.concatenate((points, ones),axis=1)
-
-    ans=np.dot(points, T.T)
-
-    if single:
-        return ans[0, :3]
-    return ans[:, :3]
+    if points.ndim == 1:
+        ones = np.ones(1, dtype=float)
+        pts = np.hstack([points, ones])
+        pT = T @ pts
+        return pT[:-1]
+    
+    n = points.shape[0]
+    ones = np.ones((n, 1), dtype=float)
+    pts = np.hstack([points, ones])
+    pT = (T @ pts.T).T
+    return pT[:, :-1]
